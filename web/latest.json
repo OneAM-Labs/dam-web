@@ -1,16 +1,16 @@
 {
-  "version": "0.7.0",
+  "version": "0.7.1",
   "urgency": "urgent",
-  "description": "DAM 0.7.0 — Major Reliability & Security Update: 14 issues fixed, safer synchronization, improved project portability, stronger vault and encryption security, emergency backups and recovery, Git-ignore-compatible rules, headless automation, improved merge workflows, enhanced diagnostics, and more. Full release notes: https://dam-pcp.web.app/docs#whats-new",
+  "description": "DAM 0.7.1 — Major Reliability & Security Update: 14 issues fixed, safer synchronization, improved project portability, stronger vault and encryption security, emergency backups and recovery, Git-ignore-compatible rules, headless automation, improved merge workflows, enhanced diagnostics, and more. Full release notes: https://dam-pcp.web.app/docs#whats-new",
   "whats_new_url": "https://dam-pcp.web.app/docs#whats-new",
   "downloads": {
     "windows": {
       "url": "https://dam-pcp.web.app/downloads/dam-windows.zip",
-      "checksum": "05b77c5fb13d92ba1881c16f419dd862f62626e1ee26efe6dec7d40a93b683f2"
+      "checksum": "1febfbc7b56a2df511b29034b014bb2d9911f344e90fc59d9d17140752f49089"
     },
     "linux": {
       "url": "https://dam-pcp.web.app/downloads/dam-linux.zip",
-      "checksum": "c486740a645c2d5c3673547e6a4da3301be612079ba0dca5ca969ecd3b266383"
+      "checksum": "a8b2321ae00a04eac1fe318b9554db3577f9d0c977bf1ecbd0d5279c4f1a09b5"
     }
   }
 }
