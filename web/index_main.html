@@ -215,7 +215,7 @@
                     <path d="M3 9h18M9 21V9" />
                 </svg>
                 DAM
-                <span style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.15rem 0.6rem; font-family: var(--font-mono); letter-spacing: 0;">v0.6.3</span>
+                <span style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.15rem 0.6rem; font-family: var(--font-mono); letter-spacing: 0;">v0.7.0</span>
             </a>
             <div class="nav-links">
                 <a href="#concepts">Concepts</a>
@@ -247,14 +247,14 @@
     </section>
 
 
-    <!-- What's New in v0.6.3 Section -->
+    <!-- What's New in v0.7.0 Section -->
 <section class="container" style="margin-bottom: 8rem;">
     <div class="section-header" style="position: relative;">
         <div style="display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem;">
             Latest Release
         </div>
-        <h2>Massive v0.6.3 upgrade: Import, Sync, Releases & Sharing</h2>
-        <p>v0.6.3 introduces network and Git import workflows, release/stable management, `dam apply --latest`, `dam sync --releases`, proper clone loading, and richer project export/sharing through `dam.toml` profiles.</p>
+        <h2>DAM 0.7.0: safer sync, portable archives, and richer workflows</h2>
+        <p>Project Continuity gets a major upgrade: portable project archives, safer local and remote history operations, Git-ignore-style rules, streamlined automation, and expanded recovery and inspection tools.</p>
     </div>
 
 
@@ -264,36 +264,36 @@
 
         <div>
             <div style="display: inline-block; padding: 0.2rem 0.6rem; background: rgba(255,255,255,0.08); border: 1px solid var(--border-subtle); border-radius: 4px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-primary); margin-bottom: 1.25rem;">
-                Latest Release: v0.6.3
+                Latest Release: v0.7.0
             </div>
 
             <h3 style="font-size: 1.5rem; margin-bottom: 1rem; letter-spacing: -0.02em;">
-                Import anywhere, share smarter, sync with release metadata
+                Preserve the whole project. Sync with confidence.
             </h3>
 
             <p style="margin-bottom: 1.5rem; font-size: 0.9375rem;">
-                v0.6.3 adds remote DAM archive imports, Git repo clone-to-DAM conversion, release and stable version workflows, and `dam sync --releases` for publishable metadata sync.
+                DAM 0.7.0 makes archives portable across machines and puts explicit safety controls around sync, restore, merge, credentials, and automation.
             </p>
 
             <ul style="list-style: none; padding-left: 0; margin-bottom: 2rem; font-size: 0.875rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.75rem;">
                 <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
                     <span style="color: var(--text-primary);">✓</span>
-                    <strong>Network Import</strong> — `dam import https://example.com/project.dam` downloads and imports a shared archive directly.
+                    <strong>Portable project archives</strong> — Export and import project files, portable settings, streams, seals, releases, and stable versions with bounded, validated archive handling.
                 </li>
                 <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
                     <span style="color: var(--text-primary);">✓</span>
-                    <strong>Git Clone Conversion</strong> — `dam import https://github.com/user/repo.git` bootstraps a DAM reservoir from a Git repo.
+                    <strong>Safer sync and merge</strong> — Preview local/remote file differences, refuse non-fast-forward pushes by default, and review merges before approval.
                 </li>
                 <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
                     <span style="color: var(--text-primary);">✓</span>
-                    <strong>Release & Stable Tags</strong> — Manage named releases and stream-stable labels for production-ready handoffs.
+                    <strong>Rules and automation</strong> — Use ordered Git-ignore-style patterns, `--no-input`/`--yes`, batch reservoir sync, and pre-overwrite recovery backups.
                 </li>
             </ul>
 
             <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.8125rem;">
-                <code>dam import</code>
-                <code>dam sync --releases</code>
-                <code>dam stable assign</code>
+                <code>dam sync --diff</code>
+                <code>dam sync-reservoirs --all</code>
+                <code>dam recover --list</code>
             </div>
         </div>
 

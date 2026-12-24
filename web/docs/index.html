@@ -290,7 +290,7 @@
                 </svg>
                 DAM Docs
                 <span
-                    style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.15rem 0.6rem; font-family: var(--font-mono); letter-spacing: 0;">v0.6.3</span>
+                    style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.15rem 0.6rem; font-family: var(--font-mono); letter-spacing: 0;">v0.7.0</span>
             </a>
             <a href="../index_main.html" class="btn-back">← Back to Site</a>
         </div>
@@ -316,6 +316,7 @@
 
             <div class="sidebar-group">
                 <span class="sidebar-title">Command Reference</span>
+                <a href="#global-options" class="sidebar-link">Global options</a>
                 <a href="#dam-source" class="sidebar-link">dam source</a>
                 <a href="#dam-collect" class="sidebar-link">dam collect</a>
                 <a href="#dam-creds" class="sidebar-link">dam creds</a>
@@ -336,6 +337,9 @@
                 <a href="#dam-settings" class="sidebar-link">dam settings</a>
                 <a href="#dam-destroy" class="sidebar-link">dam destroy</a>
                 <a href="#dam-update" class="sidebar-link">dam update</a>
+                <a href="#dam-reservoirs" class="sidebar-link">dam reservoirs</a>
+                <a href="#dam-sync-reservoirs" class="sidebar-link">dam sync-reservoirs</a>
+                <a href="#dam-recover" class="sidebar-link">dam recover</a>
             </div>
 
             <div class="sidebar-group">
@@ -354,93 +358,38 @@
         <main>
             <section id="introduction">
                 <h1>Introduction</h1>
-                <p>DAM is a modern developer platform that evolved from a Version Control System (VCS) into a
-                    comprehensive Project Continuity Platform (PCP).</p>
-
+                <p>DAM is a modern developer platform that evolved from a Version Control System (VCS) into a comprehensive Project Continuity Platform (PCP).</p>
                 <div class="callout">
                     <strong>Beyond Version Control</strong>
-                    <p>Traditional systems ask: "What changed?" DAM asks: "How can this project be preserved,
-                        understood, recreated, and continued anywhere?" Version control is just one component of
-                        continuity.</p>
+                    <p>Traditional systems ask: "What changed?" DAM asks: "How can this project be preserved, understood, recreated, and continued anywhere?" Version control is one component of continuity.</p>
                 </div>
             </section>
 
             <section id="philosophy">
                 <h2>Philosophy</h2>
-                <p>DAM approaches project management as critical infrastructure, using terminology inspired by water
-                    control systems. A real dam quietly, reliably controls enormous amounts of water. DAM reliably
-                    handles your project state.</p>
-                <p>Instead of patching disjointed tools together, DAM unifies version history, collection rules,
-                    environment metadata, and project setup into a single <strong>Reservoir</strong>.</p>
+                <p>DAM approaches project management as critical infrastructure, using terminology inspired by water control systems. Instead of patching disjointed tools together, DAM unifies version history, collection rules, environment metadata, and project setup into a single <strong>Reservoir</strong>.</p>
             </section>
 
             <section id="vocabulary">
                 <h2>Core Vocabulary</h2>
-                <p>DAM is not built on top of Git, and its terms aren't a reskin of Git's — they describe DAM's own
-                    model of a project's continuity. If a word below reminds you of something from another VCS,
-                    that's coincidental; treat this as the primary definition.</p>
-
+                <p>DAM is not built on top of Git; its terms describe DAM's own model of project continuity.</p>
                 <table>
-                    <thead>
-                        <tr>
-                            <th>Term</th>
-                            <th>Definition</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>Term</th><th>Definition</th></tr></thead>
                     <tbody>
-                        <tr>
-                            <td><strong>Reservoir</strong></td>
-                            <td>The totality of a project's continuity: history, configuration, and state. Created the
-                                moment you run <code>dam source</code>.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Collection</strong></td>
-                            <td>A holding pool of files you've selected to be saved in your next snapshot, governed
-                                strictly by purities rules.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Seal</strong></td>
-                            <td>An immutable, preserved historical snapshot of everything currently in your
-                                collection.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Timeline</strong></td>
-                            <td>The full chronological history of seals on your current stream.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Stream</strong></td>
-                            <td>An independent, parallel flow of development you can switch between.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Flowinto</strong></td>
-                            <td>The act of shifting your active workspace into a different Stream.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Apply</strong></td>
-                            <td>Restoring your workspace files to match a specific seal.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Sync</strong></td>
-                            <td>Pushing or pulling seal history and file objects between your local reservoir and a
-                                linked cloud platform, such as GitHub.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Drain</strong></td>
-                            <td>Clearing a section of your reservoir, such as emptying the collection area.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Export</strong></td>
-                            <td>Packaging a seal or your entire project into a portable archive for sharing.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Provider</strong></td>
-                            <td>A project-type profile (Flutter, Custom, etc.) defining environment checks and setup
-                                commands for project exports.</td>
-                        </tr>
+                        <tr><td><strong>Reservoir</strong></td><td>A project's continuity: history, configuration, and state.</td></tr>
+                        <tr><td><strong>Collection</strong></td><td>Files selected for the next snapshot, governed by rules.</td></tr>
+                        <tr><td><strong>Seal</strong></td><td>An immutable snapshot of collected files.</td></tr>
+                        <tr><td><strong>Timeline</strong></td><td>The history of seals on a stream.</td></tr>
+                        <tr><td><strong>Stream</strong></td><td>An independent parallel development timeline.</td></tr>
+                        <tr><td><strong>Flowinto</strong></td><td>Switching the active workspace to another stream.</td></tr>
+                        <tr><td><strong>Apply</strong></td><td>Restoring workspace files from a seal, release, or stable assignment.</td></tr>
+                        <tr><td><strong>Sync</strong></td><td>Transferring seal history and file objects between a reservoir and cloud provider.</td></tr>
+                        <tr><td><strong>Drain</strong></td><td>Clearing a reservoir section, such as staging.</td></tr>
+                        <tr><td><strong>Export</strong></td><td>Packaging a seal or project into a portable archive.</td></tr>
+                        <tr><td><strong>Provider</strong></td><td>A project-type template for environment checks and setup guidance.</td></tr>
                     </tbody>
                 </table>
             </section>
-
 
             <section id="quickstart">
                 <h2>Quick Start</h2>
@@ -453,7 +402,7 @@
                 </p>
                 <pre><code>$ dam source
 [Success] Reservoir initialized successfully.</code></pre>
-                <p>You can also skip the prompts entirely:</p>
+                <p>You can provide a name up front; other setup choices may still be prompted:</p>
                 <pre><code>$ dam source --name "My Project"</code></pre>
 
                 <h3>2. Define purities</h3>
@@ -490,10 +439,8 @@ package.json</code></pre>
                 </p>
 
                 <ul>
-                    <li><strong><code>.purities</code></strong>: Acts as a strict allowlist. If a directory contains
-                        this
-                        file, it enters strict allow mode — only files matching its patterns (within that folder and
-                        below) are ever collected.</li>
+                    <li><strong><code>.purities</code></strong>: Acts as an allowlist. Positive matches make files
+                        eligible; nested rule files apply to their directory and descendants.</li>
                     <li><strong><code>.impurities</code></strong>: Acts as a blocklist, inheriting downwards. Files
                         matching its patterns are excluded, even if otherwise eligible.</li>
                 </ul>
@@ -504,7 +451,13 @@ build/
 *.log
 .env</code></pre>
 
-                <p>If a file matches both a purity and an impurity rule, that's a <strong>conflict</strong>. DAM
+                <p>Rules support <code>*</code>, <code>?</code>, bracket character classes, leading-slash anchoring,
+                    recursive <code>**</code>, directory-only trailing slashes, <code>#</code> comments, escaped leading
+                    <code>\#</code>/<code>\!</code>, and ordered <code>!</code> negation. Wildcard-only patterns
+                    without a slash (for example <code>*.log</code>) match at any depth; literal names and slash-based
+                    patterns are relative to the rule file's directory. Use <code>**/src/**</code> to match src
+                    directories at any depth. Brace expansion and Git index/status behavior are not supported.
+                    If a file matches both a purity and an impurity rule, that's a <strong>conflict</strong>. DAM
                     detects the collision and resolves it based on your reservoir's settings (<code>dam
                         settings</code>) or a one-time override via <code>dam collect --rule-priority</code>. If no
                     priority is configured, DAM shows you the conflicting files and asks how to proceed, optionally
@@ -543,24 +496,29 @@ commands = [
 
 [profiles.full]
 description = "Everything, for internal team members"
-include = ["**/*"]
-exclude = [".env", "*.log"]
+include = [
+    "**/*",
+]
+exclude = [
+    ".env",
+    "*.log",
+]
 
 [profiles.contributor]
 description = "Safe to hand to an external contributor"
-include = ["lib/**", "pubspec.yaml", "README.md"]
-exclude = [".env", "**/secrets/**"]
-
-streams = ["main", "feature-login"]
-
-releases= ["v1.0.0"]
-
-stable = ["v1.0.0"]
+include = [
+    "lib/**",
+    "pubspec.yaml",
+    "README.md",
+]
+exclude = [
+    ".env",
+    "**/secrets/**",
+]
 
 </code></pre>
 
-                <p><strong>How to use it:</strong> Place this file in your project root, then run <code>dam export project my-app --profile contributor</code>. DAM will package the selected files, provider metadata, and setup commands into a sharable <code>.dam</code> archive.</p>
-                <p>The optional <code>streams</code>, <code>releases</code>, and <code>stable</code> sections help document which channel is recommended for consumers, which release is current, and which stream is production-ready.</p>
+                <p><strong>How to use it:</strong> Place this file in your project root, then run <code>dam export project my-app --profile contributor</code>. DAM packages the selected files together with portable project and reservoir metadata. Profile arrays use the same Git-ignore-style glob syntax as DAM rule files, but profile paths are relative to the project root. At least one include must match; excludes then block matching files unless a later <code>!</code> pattern re-includes them. Built-in sensitive-file exclusions cannot be overridden.</p>
                 <p><strong>Tip:</strong> Use separate profiles when you want a full internal archive and a trimmed contributor archive from the same project.</p>
 
                 <p><strong>Providers</strong> are project-type templates that come with sensible defaults, driving two
@@ -585,10 +543,14 @@ stable = ["v1.0.0"]
                     </thead>
                     <tbody>
                         <tr>
-                            <td><code>flutter</code></td>
-                            <td>Flutter/Dart mobile projects.</td>
-                            <td>Checks that Flutter is installed, then prints the declared setup commands as
-                                ready-to-run suggestions.</td>
+                            <td><code>flutter</code>, <code>firebase</code>, <code>python</code></td>
+                            <td>Flutter/Dart, Firebase, or Python projects.</td>
+                            <td>Checks the provider's expected toolchain and presents declared setup commands for review.</td>
+                        </tr>
+                        <tr>
+                            <td><code>rust</code>, <code>js</code></td>
+                            <td>Rust or JavaScript/Node.js projects.</td>
+                            <td>Generates project defaults; setup commands are included for review on import.</td>
                         </tr>
                         <tr>
                             <td><code>custom</code></td>
@@ -614,556 +576,262 @@ stable = ["v1.0.0"]
 
             <section id="github-integration">
                 <h2>GitHub Integration</h2>
-                <p>DAM can target a GitHub repository as a cloud remote for your reservoir. Once configured, <a
-                        href="#dam-sync">dam sync</a> translates your local seal history, workspace objects, and stream
-                    metadata into Git database structures and pushes them to GitHub. It can also pull remote changes
-                    down to any machine—turning GitHub into an off-site backup, collaboration hub, and sharing point.
-                </p>
+                <p>DAM can sync stream history and file objects with a configured GitHub repository. Set the repository target and credential alias in reservoir settings.</p>
 
                 <h3>Target repository</h3>
-                <p>DAM reads the <code>github_repo</code> reservoir setting from your local
-                    <code>.dam/config.toml</code> (using the format <code>owner/repo_name</code>). If this setting is
-                    not configured, DAM will interactively prompt you for the target repository during your first sync
-                    and save your input automatically.
-                </p>
-                <pre><code>dam settings github_repo "your-username/your-project"</code></pre>
+                <pre><code>dam settings github_repo owner/project</code></pre>
+                <p>The repository value uses <code>OWNER/REPOSITORY</code>. If unset, DAM may prompt for it during interactive authentication setup.</p>
 
-                <h3>Authentication</h3>
-                <p>DAM resolves your GitHub credentials by checking the following, in order:</p>
-                <ol>
-                    <li><strong>Structured Credentials:</strong> It attempts to load structured JSON credentials from
-                        <code>.dam/credentials.json</code>.
-                    </li>
-                    <li><strong>Legacy Fallback:</strong> If no JSON file is found, it checks for a legacy
-                        <code>.dam/credentials</code> file containing a raw token (treated as a Classic Personal Access
-                        Token).
-                    </li>
-                    <li><strong>Interactive Prompt:</strong> If no stored credentials exist, DAM presents an interactive
-                        menu allowing you to choose your authentication mechanism:
-                        <ul>
-                            <li><strong>Fine-Grained Personal Access Token</strong> (Recommended)</li>
-                            <li><strong>Classic Personal Access Token</strong></li>
-                            <li><strong>SSH Key Path</strong> (Note: Stored for future native SSH transport; the current
-                                REST API provider requires a token).</li>
-                        </ul>
-                    </li>
-                </ol>
-                <p>Once entered, your credentials are securely structured and saved to
-                    <code>.dam/credentials.json</code> so you won't be prompted again.
-                </p>
-                <div class="callout">
-                    <strong>Note</strong>
-                    <p><code>.dam/credentials.json</code> stores your authentication details in plain text on disk. Keep
-                        it out of anything you export or share—project exports never include your <code>.dam</code>
-                        directory, only your working files, so this is safe by default as long as you do not manually
-                        collect or seal your <code>.dam</code> directory.</p>
-                </div>
+                <h3>Credentials</h3>
+                <p>Credentials are stored as named aliases in the operating-system keychain or DAM's encrypted local vault. The <code>github_cred_alias</code> setting stores only the alias name.</p>
+                <pre><code>dam creds create --alias github-main
+dam settings github_cred_alias github-main
+dam creds create --vault --alias github-ci --type fine-grained --secret-file /run/secrets/github-token</code></pre>
+                <p>Headless creation requires an explicit alias, type, and protected secret file; the vault is the headless default. Provide vault passwords through <code>DAM_VAULT_PASSWORD_FILE</code>, not command-line arguments. Credential files and directories are validated for ownership and safe permissions.</p>
 
-                <h3>Stream-Aware Branch Mapping</h3>
-                <p>DAM sync is natively stream-aware. When you synchronize, local streams are mapped directly to
-                    corresponding Git branches on your GitHub repository (<code>refs/heads/{stream}</code>):</p>
-                <ul>
-                    <li><strong>Targeted or Bulk Syncing:</strong> You can pass a specific stream name to sync just that
-                        stream, or run a general sync to iterate through all streams located in
-                        <code>.dam/streams</code>.
-                    </li>
-                    <li><strong>Main Stream Protection:</strong> Because <code>main</code> is intended to remain your
-                        stable development stream, attempting to synchronize <code>main</code> will trigger an
-                        interactive warning prompt unless you bypass it using the `--force` flag.</li>
-                    <li><strong>History Stitching:</strong> When pushing a brand-new stream to GitHub for the first
-                        time, DAM dynamically checks the remote SHA of the stream it was created from (its base target,
-                        defaulting to <code>main</code>). It attaches this parent SHA to the new commit so that GitHub
-                        Pull Request diffs connect cleanly.</li>
-                    <li><strong>Empty Repo Bootstrapping:</strong> If you push to a completely empty GitHub repository,
-                        DAM automatically detects the conflict and bootstraps the initial Git database structure with a
-                        <code>.dam_keep</code> file before pushing your stream tree.
-                    </li>
-                </ul>
+                <h3>Stream sync and safety</h3>
+                <p>Sync targets the active stream by default; pass a stream name to target another. GitHub stream refs correspond to stream names. Push refuses non-fast-forward updates unless <code>--force</code> is explicitly supplied. Divergent pulls download remote seal data but preserve the local active seal by default; <code>--force</code> selects remote history and applies it.</p>
+                <pre><code>dam sync --diff
+dam sync --action push
+dam sync feature-login --action pull
+dam sync --action push --force</code></pre>
+                <p><code>dam sync --diff</code> is read-only and shows local-only, remote-only, and changed/not-cached paths. Server mode is conservative, emits structured sync failures, and never enables force implicitly. A push with no valid local seals exits before network setup.</p>
 
-                <h3>Interactive Diffs & Conflict Resolution</h3>
-                <p>You can execute explicit <code>push</code> or <code>pull</code> actions, or let DAM run an
-                    interactive state diff by comparing your local seal lineage against the remote branch tree:</p>
-                <ul>
-                    <li><strong>Up to Date:</strong> If no differences are found between local and remote seals, DAM
-                        skips the stream.</li>
-                    <li><strong>Ahead or Behind:</strong> If your local stream is ahead (new local seals) or behind
-                        (missing remote cloud seals), DAM displays the exact count and prompts you to confirm pushing or
-                        pulling.</li>
-                    <li><strong>Conflict Detection:</strong> If a stream has diverged (both ahead <em>and</em> behind),
-                        DAM alerts you to the conflict and provides an interactive menu to either <strong>[1] Pull
-                            remote changes</strong> or <strong>[2] Force Push local state</strong>.</li>
-                </ul>
-                <p>When pulling changes, DAM selectively downloads only the missing compressed objects into
-                    <code>.dam/objects/</code>, writes the missing seal records to <code>.dam/seals/</code>, and
-                    automatically updates your local stream metadata to point to the newest head seal.
-                </p>
+                <h3>Batch sync</h3>
+                <p>Use <code>dam reservoirs</code> to refresh the per-user registry and <code>dam sync-reservoirs</code> to sync selected reservoirs. Discovery is limited to the current directory and two levels below it; stale paths are pruned.</p>
+                <pre><code>dam reservoirs
+dam sync-reservoirs --all --stream main --action pull</code></pre>
             </section>
 
             <section id="command-reference">
                 <h2>Command Reference</h2>
-                <p>Every DAM command, what it does, and the options it accepts.</p>
+                <p>Commands and options below describe DAM 0.7.0. Use <code>dam --help</code> or <code>dam &lt;COMMAND&gt; --help</code> for help from the installed binary.</p>
+
+                <h3 id="global-options">Global options</h3>
+                <table>
+                    <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>--no-input</code></td><td>Never prompt. Missing required values are not guessed; confirmations use conservative refusal behavior. Also enabled by <code>DAM_NO_INPUT=1</code> and server mode.</td></tr>
+                        <tr><td><code>--yes</code></td><td>Approve only confirmations explicitly marked safe. It does not bypass destructive confirmations, overwrite checks, or every setup/import prompt. Also enabled by <code>DAM_ASSUME_YES=1</code>.</td></tr>
+                        <tr><td><code>-h</code>, <code>--help</code></td><td>Show command help.</td></tr>
+                        <tr><td><code>-V</code>, <code>--version</code></td><td>Print the installed version.</td></tr>
+                    </tbody>
+                </table>
+                <p>Most commands locate the nearest parent <code>.dam</code> reservoir. <code>dam source</code> initializes or upgrades the current directory. <code>DAM_SERVER_MODE=1</code> or <code>dam settings server_mode true</code> enables conservative, prompt-free server behavior and never implies <code>--force</code>. <code>DAM_ALLOW_PIPED_INPUT=1</code> enables supported piped prompts; <code>DAM_DISABLE_PATH_CHECK=1</code> suppresses the startup PATH warning.</p>
 
                 <h3 id="dam-source">dam source</h3>
-                <p>Initializes a brand-new reservoir in the current directory, or upgrades an existing one.</p>
-                <pre><code>dam source [--name &lt;NAME&gt;] [--upgrade]</code></pre>
+                <p>Initialize a reservoir in the current directory, generate a provider manifest, or upgrade the current reservoir.</p>
+                <pre><code>dam source [--name &lt;NAME&gt;] [--profile &lt;PROFILE&gt;] [--upgrade]
+dam source --name "My Project"
+dam source --profile rust
+dam source --upgrade</code></pre>
                 <ul>
-                    <li><code>--name</code>, <code>-n</code> — Skip the name prompt and use this name directly.</li>
-                    <li><code>--upgrade</code> — Migrate an existing reservoir to the latest DAM format. Safe to run
-                        any time; it won't touch your history.</li>
-                </ul>
-                <div class="callout">
-                    <strong>Note</strong>
-                    <p>If a reservoir already exists in a parent folder, DAM warns you before creating a separate
-                        nested one, so you don't end up with confusing overlapping projects.</p>
-                </div>
-
-                <h3 id="dam-collect">dam collect</h3>
-                <p>Scans a folder (or single file) and adds matching items to your collection, ready to be sealed.</p>
-                <pre><code>dam collect &lt;PATH&gt; [--override-purities [FILE]] [--override-impurities [FILE]] [--rule-priority &lt;purities|impurities&gt;]</code></pre>
-                <pre><code>dam collect .                          # Scan everything in the current folder
-dam collect src/                       # Scan only the "src" folder
-dam collect . --override-purities      # Ignore all .purities allowlists for this run
-dam collect . --rule-priority purities # Force purities to win any conflicts</code></pre>
-                <ul>
-                    <li><code>--override-purities</code> — Without a value, ignores all <code>.purities</code> rules
-                        entirely. With a file path, uses only the rules in that file.</li>
-                    <li><code>--override-impurities</code> — Same idea, but for <code>.impurities</code> blocklists.
-                    </li>
-                    <li><code>--rule-priority</code> — Decides who wins when a file matches both a purity and an
-                        impurity rule.</li>
-                </ul>
-
-                <h3 id="dam-creds">dam creds</h3>
-                <p>Securely stores, lists, and deletes credentials using your operating system's keychain or an
-                    encrypted local vault.</p>
-
-                <pre><code>dam creds create [--alias &lt;NAME&gt;] [--vault]
-dam creds list [--vault]
-dam creds delete &lt;ALIAS&gt; [--vault]</code></pre>
-
-                <pre><code>dam creds create
-# Interactive setup for a new credential
-
-dam creds create --alias github_personal
-# Save a credential with a custom alias
-
-dam creds create --alias github_work --vault
-# Store the credential in the encrypted local vault instead of the OS keychain
-
-dam creds list
-# Show all registered credential aliases
-
-dam creds delete github_personal
-# Remove a credential by alias
-
-dam creds delete github_work --vault
-# Remove a credential from the encrypted local vault</code></pre>
-
-                <ul>
-                    <li><code>create</code> — Interactively creates a new credential. You'll be prompted to choose a
-                        credential type (GitHub fine-grained token, classic token, SSH key, or generic secret) and
-                        provide the required value.</li>
-                    <li><code>list</code> — Displays all registered credential aliases without revealing the stored
-                        secrets.</li>
-                    <li><code>delete</code> — Permanently removes the credential associated with the specified alias.
-                    </li>
-                    <li><code>--alias</code> — Specifies the name used to reference the credential later. If omitted,
-                        you'll be prompted to enter one.</li>
-                    <li><code>--vault</code> — Stores or manages credentials in DAM's encrypted local vault instead of
-                        your operating system's secure credential store.</li>
+                    <li><code>--name</code>, <code>-n</code>: set the reservoir/project name.</li>
+                    <li><code>--profile</code>: generate <code>dam.toml</code> for <code>flutter</code>, <code>firebase</code>, <code>python</code>, <code>rust</code>, <code>js</code> (also javascript/node/nodejs), or a custom provider, then exit. An existing manifest is not overwritten.</li>
+                    <li><code>--upgrade</code>: upgrade the reservoir in the current directory; this takes precedence over other source modes.</li>
                 </ul>
 
                 <h3 id="dam-inspect">dam inspect</h3>
-                <p>Your dashboard for seeing the current state of the reservoir.</p>
-                <pre><code>dam inspect [--rules] [&lt;TARGET&gt;]</code></pre>
+                <p>Inspect reservoir state, rule files, workspace files, or a portable archive.</p>
+                <pre><code>dam inspect [TARGET] [--rules] [--tracked] [--ignored] [--files] [--full] [--limit N] [--archive FILE]
+dam inspect --full --limit 50
+dam inspect --archive ./PROJECT.dam</code></pre>
                 <ul>
-                    <li><strong>By default</strong> — shows the currently active stream and all files sitting in the
-                        collection area.</li>
-                    <li><strong>With <code>--rules</code></strong> — a complete map of every <code>.purities</code>
-                        and <code>.impurities</code> file found in your project, plus a summary count of each.</li>
-                    <li><strong>With a target ending in <code>.dam</code></strong> — inspects a packaged project
-                        archive and prints its metadata without extracting it.</li>
+                    <li><code>--rules</code>: locate <code>.purities</code>/<code>.impurities</code> files and show pattern counts.</li>
+                    <li><code>--tracked</code>: show staging and active-stream latest-seal files; <code>--ignored</code>: show files blocked by impurity rules; <code>--files</code>: inventory regular workspace files.</li>
+                    <li><code>--full</code>: enable all detailed views; <code>--limit N</code>: cap each detailed path listing (default 100).</li>
+                    <li><code>--archive FILE</code>, or positional <code>TARGET</code> ending in <code>.dam</code>: show archive metadata and packaged files without extracting. The explicit flag conflicts with positional <code>TARGET</code>.</li>
                 </ul>
 
                 <h3 id="dam-drain">dam drain</h3>
-                <p>Empties a specific part of your reservoir.</p>
-                <pre><code>dam drain &lt;TARGET&gt;</code></pre>
-                <p><code>collection</code> — Clears the collection area back to empty. This does not touch your
-                    actual workspace files or any sealed history.</p>
-
-                <h3 id="dam-seal">dam seal</h3>
-                <p>Creates a permanent snapshot from everything currently in the collection area — the equivalent of
-                    a commit.</p>
-                <pre><code>dam seal "&lt;MESSAGE&gt;"
-dam seal --list &lt;N&gt;</code></pre>
-                <pre><code>dam seal "Added user login flow"
-dam seal --list 5     # Show the 5 most recent seals</code></pre>
-                <div class="callout">
-                    <strong>Notes</strong>
-                    <p>A seal records the exact content of every staged file, your message, and a timestamp. After
-                        sealing, the collection area automatically empties. Each seal gets an incrementing ID like
-                        <code>seal_001</code>, <code>seal_002</code>, and so on.
-                    </p>
-                </div>
-
-                <h3 id="dam-timeline">dam timeline</h3>
-                <p>Prints the chronological history of seals on your current stream. You can also render a visual ASCII
-                    Directed Acyclic Graph (DAG) to view branches, merge splits, and stream relationships.</p>
-                <pre><code>dam timeline [--graph]</code></pre>
-                <pre><code>dam timeline          # Print the full chronological text log
-dam timeline --graph  # Render the topological ASCII DAG visualization</code></pre>
-                <ul>
-                    <li><code>--graph</code>, <code>-g</code> — Display a graphical ASCII representation of your
-                        reservoir continuity, highlighting the active stream head and merge connections.</li>
-                </ul>
-
-                <h3 id="dam-stream">dam stream</h3>
-                <p>Manage parallel development streams (the DAM equivalent of branches). DAM streams support rich
-                    continuity metadata including descriptions, ownership, priorities, targets, goals, and notes.</p>
-                <pre><code>dam stream [SUBCOMMAND]</code></pre>
-                <pre><code>dam stream                                         # List all streams and their priority/status
-dam stream create experiment-ui                    # Create a stream inheriting current history
-dam stream create feature-login --from main        # Branch explicitly from the 'main' stream
-dam stream inspect experiment-ui                   # View detailed metadata, goals, and latest seal
-dam stream goal experiment-ui "Refactor navbar"  # Add a specific goal to the stream
-dam stream delete experiment-ui                    # Delete a stream (prompts if seals are attached)</code></pre>
-                <p><strong>Subcommands:</strong></p>
-                <ul>
-                    <li><code>create &lt;NAME&gt; [--from &lt;STREAM&gt;]</code> — Create a new stream. Automatically
-                        inherits the latest seal from the parent stream so historical continuity is preserved. Prompts
-                        interactively for metadata if flags are omitted.</li>
-                    <li><code>inspect [&lt;NAME&gt;]</code> — Display stream dashboard including description, owner,
-                        priority, target, status, latest seal, and active goals. Defaults to the active stream if
-                        omitted.</li>
-                    <li><code>goal &lt;NAME&gt; [TEXT] [--clear]</code> — Add a numbered goal to the stream, or clear
-                        existing goals.</li>
-                    <li><code>notes / description / target</code> — Update or clear rich metadata attributes on the
-                        specified stream.</li>
-                    <li><code>delete &lt;NAME&gt;</code> — Remove a stream. If the stream has associated historical
-                        seals, DAM will warn you and require interactive confirmation before removing them.</li>
-                </ul>
-
-                <h3 id="dam-flowinto">dam flowinto</h3>
-                <p>Safely diverts your active workspace flow to a different development stream — the DAM equivalent of
-                    checking out a branch.</p>
-                <pre><code>dam flowinto &lt;NAME&gt;</code></pre>
-                <pre><code>dam flowinto experiment-ui</code></pre>
-                <p>If you have unsealed, staged files in your workspace when switching streams, DAM detects the unsaved
-                    continuity and will prompt you to automatically generate a temporary Continuity Snapshot (Seal)
-                    before flowing into the new stream.</p>
-
-                <h3 id="dam-merge">dam merge <span
-                        style="font-size: 0.8em; padding: 2px 8px; background: #ffeba7; color: #8a6d00; border-radius: 4px; font-weight: normal; margin-left: 8px;">⚠️
-                        Experimental, not suggested for production workflow yet</span></h3>
-                <p>Merge another stream's seals and file structures into your currently active stream using a smart
-                    3-way conflict resolution engine.</p>
-                <pre><code>dam merge &lt;SOURCE&gt; [--apply]</code></pre>
-                <pre><code>dam merge experiment-ui          # Calculate merge plan and flag potential conflicts
-dam merge --apply                # Apply the calculated merge and generate a multi-parent seal</code></pre>
-                <ul>
-                    <li><code>&lt;SOURCE&gt;</code> — The name of the stream you want to merge into your currently
-                        active workspace.</li>
-                    <li><code>--apply</code>, <code>-a</code> — Execute the previously calculated merge plan, restore
-                        workspace files from the object pool, and commit a new multi-parent seal to history.</li>
-                </ul>
-                <div class="callout">
-                    <strong>Smart 3-Way Merging</strong>
-                    <p>When you run <code>dam merge &lt;SOURCE&gt;</code>, DAM climbs backward through your DAG lineage
-                        to identify the closest common ancestor (Base Seal). It then evaluates all file paths across the
-                        Base, Target, and Source seals:</p>
-                    <ul>
-                        <li><strong>Clean Updates:</strong> Changes made purely in the source stream are automatically
-                            accepted.</li>
-                        <li><strong>Conflict Handling:</strong> If a file was modified differently in both streams, DAM
-                            marks it as a structural conflict in the merge plan and defaults your active workspace file
-                            to your target stream's version.</li>
-                        <li><strong>Multi-Parent Sealing:</strong> Applying the merge creates a permanent seal linking
-                            both the Target Head and Source Head as parents, preserving true continuity.</li>
-                    </ul>
-                </div>
-
-                <h3 id="dam-apply">dam apply</h3>
-                <p>Restores your workspace files to exactly match a previously sealed snapshot.</p>
-                <pre><code>dam apply &lt;SEAL_ID&gt; [--preview]</code></pre>
-                <pre><code>dam apply seal_001            # Restore files to match seal_001
-dam apply seal_001 --preview  # See what would change, without touching anything</code></pre>
-                <div class="callout">
-                    <strong>Safety features</strong>
-                    <p>With <code>--preview</code>, DAM only prints a description and affected files — nothing on
-                        disk is modified. If you have unsealed files in your collection, DAM warns you before
-                        restoring and offers to automatically create a safety seal first.</p>
-                </div>
-
-                <h3 id="dam-sync">dam sync</h3>
-                <p>Pushes or pulls your seal history, stream metadata, and object blobs to and from a linked cloud
-                    platform. GitHub is the default provider.</p>
-                <pre><code>dam sync [&lt;STREAM&gt;] [--action &lt;ACTION&gt;] [--platform &lt;PLATFORM&gt;] [--force]</code></pre>
-                <pre><code>dam sync                                  # Interactively diff and sync all eligible streams
-dam sync experiment-ui                    # Run interactive diff exclusively for 'experiment-ui'
-dam sync --action push                    # Push all stream branches to the cloud
-dam sync experiment-ui --action pull      # Pull remote updates for a specific stream
-dam sync main --force                     # Bypass the protection warning when syncing 'main'</code></pre>
-                <ul>
-                    <li><code>&lt;STREAM&gt;</code> — Optional target stream name. If omitted, DAM scans
-                        <code>.dam/streams</code> and synchronizes all eligible streams interactively.
-                    </li>
-                    <li><code>--action</code>, <code>-a</code> — Explicitly set to <code>push</code> or
-                        <code>pull</code>. If omitted, triggers interactive diff mode.
-                    </li>
-                    <li><code>--platform</code>, <code>-p</code> — The cloud provider to target. Defaults to
-                        <code>github</code>.
-                    </li>
-                    <li><code>--force</code>, <code>-f</code> — Bypass interactive confirmation prompts, specifically
-                        when synchronizing the protected <code>main</code> stream.</li>
-                </ul>
-                <div class="callout">
-                    <strong>Interactive Diff & Stream Protection</strong>
-                    <p>In interactive mode, DAM compares your local seal lineage against remote branch heads and
-                        displays how many seals you are ahead or behind by. If both exist, it alerts you to the diverged
-                        branch and lets you choose between pulling remote changes or force-pushing your local state.</p>
-                    <p>Because <code>main</code> is intended to remain a stable development timeline, attempting to sync
-                        it will trigger an interactive warning prompt unless you pass the <code>--force</code> flag.</p>
-                </div>
-                <p>See <a href="#github-integration">GitHub Integration</a> for how repository targeting and
-                    authentication are configured.</p>
-
-                <h4>New: release-aware sync</h4>
-                <p><code>dam sync --releases</code> synchronizes release metadata and artifacts in addition to standard stream history, allowing named releases to be propagated alongside your active streams.</p>
-                <pre><code>dam sync --releases
-# Sync stream history and any tagged release metadata to the configured platform</code></pre>
-
-                <h4>New: clone source import</h4>
-                <p><code>dam sync --clone</code> can import a remote Git repository directly and convert it into a DAM reservoir as part of a sync workflow.</p>
-                <pre><code>dam sync --clone https://github.com/user/repo.git
-# Clone the remote repo and convert it into a DAM repository for synchronization</code></pre>
-
-                <h3 id="dam-pr">dam pr</h3>
-<p>Lists open pull requests from the configured GitHub repository, or checks out a pull request into its own local stream for inspection and development.</p>
-<pre><code>dam pr
-dam pr list
-dam pr checkout &lt;PR_NUMBER&gt;</code></pre>
-<pre><code>dam pr                         # Interactively list PRs and choose one to check out
-dam pr list                    # Just list open pull requests
-dam pr checkout 19             # Check out PR #19 directly into stream 'pr-19'</code></pre>
-<ul>
-    <li><code>dam pr</code> — Interactively lists open pull requests and lets you choose one to check out.</li>
-    <li><code>dam pr list</code> — Lists all open pull requests from the configured GitHub repository without checking one out.</li>
-    <li><code>dam pr checkout &lt;PR_NUMBER&gt;</code> — Downloads the head commit of the specified pull request into a brand new local stream named <code>pr-&lt;PR_NUMBER&gt;</code>.</li>
-</ul>
-<div class="callout">
-    <strong>Safe PR Checkout</strong>
-    <p>Checking out a pull request never modifies or replaces your existing streams. DAM creates a dedicated stream for the pull request so you can safely inspect, build, test, or collect changes from the contributor's work.</p>
-    <p>If your active stream contains uncommitted collected files, DAM will offer a safety seal before checking out the pull request, ensuring that local work cannot be lost during the checkout process.</p>
-</div>
-<p>Pull requests are fetched from the configured GitHub repository. See <a href="#github-integration">GitHub Integration</a> for how repository targeting and authentication are configured.</p>
-
-
-                <h3 id="dam-export">dam export</h3>
-                <p>Packages your project for sharing. There are two distinct modes.</p>
-
-                <h4 id="dam-export-seal">Export a Seal</h4>
-                <p>Share one specific historical snapshot.</p>
-                <pre><code>dam export seal &lt;SEAL_ID&gt; [--zip]</code></pre>
-                <pre><code>dam export seal seal_001        # Compact, compressed bundle (.seal) for re-importing into DAM
-dam export seal seal_001 --zip  # Plain .zip of the raw files, for general use</code></pre>
-
-                <h4 id="dam-export-project">Export a Project</h4>
-                <p>Package your <em>entire current project</em> — not just one snapshot — into a portable
-                    <code>.dam</code> archive that includes setup instructions and metadata, ready to hand off to
-                    someone else.</p>
-                <pre><code>dam export project &lt;PROJECT_NAME&gt; [--profile &lt;PROFILE&gt;]</code></pre>
-                <pre><code>dam export project my-app --profile contributor</code></pre>
-                <p>This uses the include/exclude rules and setup commands defined in your project's
-                    <code>dam.toml</code> profile (see <a href="#profiles">Project Profiles</a>). If your reservoir is
-                    configured to require a password for project exports, you'll be prompted to set one, and the
-                    archive will be encrypted.</p>
-                <p>Project export is now a true sharing category: use <code>dam.toml</code> to define provider settings,
-                    export profiles, and recommended branches or release/stable assignments for consumers of the
-                    archive. This makes it easier to hand off specific branches, release-ready snapshots, or
-                    stabilized streams to another machine.</p>
-
-                <h3 id="dam-import">dam import</h3>
-                <p>Imports a previously exported archive back into a reservoir.</p>
-                <pre><code>dam import &lt;FILE&gt;</code></pre>
-                <ul>
-                    <li><code>.seal</code> — A compressed snapshot bundle exported with <code>dam export seal</code>.
-                    </li>
-                    <li><code>.zip</code> — A raw, uncompressed file package.</li>
-                    <li><code>.dam</code> — A full portable project archive exported with <code>dam export
-                            project</code>. Importing one of these shows the project's metadata, checks whether your
-                        machine has the right environment for its provider, prompts for a password if encrypted, and
-                        extracts the files into a new folder (or merges into the current one).</li>
-                </ul>
-                <pre><code>dam import teammates-work.seal
-dam import shared-app.dam</code></pre>
-                <p>If the imported project includes custom setup commands, DAM writes them to a reviewable script
-                    rather than running them automatically, so you can check what they do first.</p>
-
-                <h3 id="dam-releases">dam releases</h3>
-                <p>Manage named release snapshots independently from stream history. A release is a stable, versioned checkpoint you can reference, export, or sync with a cloud provider.</p>
-                <pre><code>dam releases create v1.0.0 --latest --stream main
-# Create release v1.0.0 from the current stream and mark it as the latest release
-
-dam releases list
-# Show all defined releases
-
-dam releases inspect --latest
-# Display metadata for the release currently marked as latest
-
-dam releases delete v1.0.0
-# Remove the named release from local storage</code></pre>
-                <ul>
-                    <li><code>dam releases create &lt;NAME&gt;</code> — Capture the current stream's latest seal as a named release.</li>
-                    <li><code>--stream</code> — Optionally create the release from a different stream than the current one.</li>
-                    <li><code>--latest</code> — Mark this new release as the current latest release pointer.</li>
-                    <li><code>dam releases list</code> — Show all releases and their associated stream, seal, and tags.</li>
-                    <li><code>dam releases inspect --latest</code> — Inspect the release currently designated as latest without needing its explicit name.</li>
-                    <li><code>dam releases delete &lt;NAME&gt;</code> — Remove a release metadata entry; this does not delete seals or streams.</li>
-                </ul>
-                <h3 id="dam-stable">dam stable</h3>
-                <p>Assign stable version labels to streams for production-ready or long-lived branches. Stable labels are stream-scoped and indicate which stream state is considered the recommended stable version.</p>
-                <pre><code>dam stable assign v1.0.0 --latest --stream main
-# Tag the main stream with stable version v1.0.0 and make it the latest stable for main
-
-dam stable list
-# Show all stable assignments across streams
-
-dam stable inspect --latest
-# Show the latest stable label for the currently active stream
-
-dam stable remove v1.0.0
-# Remove the stable label from the stream metadata without deleting the stream</code></pre>
-                <ul>
-                    <li><code>dam stable assign &lt;VERSION&gt;</code> — Attach a stable label to the current or specified stream.</li>
-                    <li><code>--stream</code> — Optionally assign the stable label to a stream other than the current one.</li>
-                    <li><code>--latest</code> — Mark this stable version as the latest stable pointer for the targeted stream.</li>
-                    <li><code>dam stable list</code> — Show all streams with stable labels and their assigned version names.</li>
-                    <li><code>dam stable inspect --latest</code> — Inspect the latest stable version for the active stream.</li>
-                    <li><code>dam stable remove &lt;VERSION&gt;</code> — Remove a stable label from your stream metadata.
-                    </li>
-                </ul>
-                <p>Use releases for named distribution checkpoints and stable labels for long-lived branch readiness. Together, they help you share clear project handoff points and production-expected stream states.</p>
-                <h3 id="dam-settings">dam settings</h3>
-                <p>View or change your reservoir's configuration.</p>
-                <pre><code>dam settings                            # Print all current settings
-dam settings --interactive              # Open an interactive settings dashboard
-dam settings &lt;KEY&gt;                      # Read the current value of one setting
-dam settings &lt;KEY&gt; &lt;VALUE&gt;              # Update one setting directly</code></pre>
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Key</th>
-                            <th>Description</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><code>name</code></td>
-                            <td>Your reservoir's project name.</td>
-                        </tr>
-                        <tr>
-                            <td><code>purities_overrides_impurities</code></td>
-                            <td>If <code>true</code>, purity (allow) rules automatically win conflicts.</td>
-                        </tr>
-                        <tr>
-                            <td><code>impurities_overrides_purities</code></td>
-                            <td>If <code>true</code>, impurity (block) rules automatically win conflicts.</td>
-                        </tr>
-                        <tr>
-                            <td><code>suppress_nested_warning</code></td>
-                            <td>If <code>true</code>, hides the warning about nested reservoirs.</td>
-                        </tr>
-                        <tr>
-                            <td><code>enforce_password_on_project_import</code></td>
-                            <td>If <code>true</code>, project exports always require a password.</td>
-                        </tr>
-                        <tr>
-                            <td><code>github_repo</code></td>
-                            <td>Target GitHub repository for <code>dam sync</code>, in <code>owner/repo</code> format.
-                                See <a href="#github-integration">GitHub Integration</a>.</td>
-                        </tr>
-                        <tr>
-                            <td><code>github_cred_alias</code></td>
-                            <td>Credential alias for GitHub authentication. References a credential stored in the vault via <code>dam creds</code>. If unset, DAM uses interactive prompts.</td>
-                        </tr>
-                        <tr>
-                            <td><code>disable_overwrite_check</code></td>
-                            <td>If <code>true</code>, skips the file hash verification safety check in <code>dam apply</code> and <code>dam pr checkout</code>. Use with caution.</td>
-                        </tr>
-                        <tr>
-                            <td><code>overwrite_check_exclude</code></td>
-                            <td>Comma-separated list of file paths to always skip the overwrite check for. Useful for excluding generated or environment-specific files from integrity verification.</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <pre><code>dam settings name "New Project Name"
-dam settings purities_overrides_impurities true</code></pre>
+                <p>Clear a reservoir section without deleting workspace files or sealed history.</p>
+                <pre><code>dam drain &lt;TARGET&gt;
+dam drain collection
+dam drain merge_workspace</code></pre>
+                <p><code>collection</code> empties staging. <code>merge_workspace</code> removes generated merge-review files and the saved proposal only after interactive confirmation; server/no-input modes refuse it, and <code>--yes</code> does not bypass that confirmation.</p>
 
                 <h3 id="dam-destroy">dam destroy</h3>
-                <p>Permanently removes — or safely archives — your entire reservoir. Use with care.</p>
-                <pre><code>dam destroy            # Interactively delete the reservoir
-dam destroy --archive  # Rename the reservoir to a backup instead of deleting it</code></pre>
-                <div class="callout">
-                    <strong>Safety measures</strong>
-                    <p>Destruction always shows exactly what will be lost before doing anything. You must type your
-                        exact project name (or the word <code>DESTROY</code>) to confirm, followed by a final "are
-                        you sure" prompt. The <code>--archive</code> option renames your reservoir to a backup folder
-                        instead of deleting it outright.</p>
-                </div>
+                <p>Delete the local reservoir or move it to the local <code>.dam_archive</code> archive. Destructive confirmations are never bypassed by <code>--yes</code>; no-input mode refuses deletion.</p>
+                <pre><code>dam destroy
+ dam destroy --archive</code></pre>
+
+                <h3 id="dam-collect">dam collect</h3>
+                <p>Scan a file or directory and stage paths allowed by the rule engine. Nested rules inherit downward. Purities determine eligibility; impurities block, and existing conflict settings or <code>--rule-priority</code> resolve matches in both sets.</p>
+                <pre><code>dam collect &lt;PATH&gt; [--override-purities[=&lt;FILE&gt;]] [--override-impurities[=&lt;FILE&gt;]] [--rule-priority &lt;PRIORITY&gt;]
+dam collect .
+dam collect src/
+dam collect . --override-purities
+dam collect . --override-impurities=ci.impurities
+dam collect . --rule-priority purities</code></pre>
+                <p>With no file value, an override ignores that rule type for this run. With a file value (use <code>=</code> to make the optional value explicit), only that rule file is used. Priority is <code>purities</code> or <code>impurities</code>; headless unresolved conflicts are excluded conservatively. DAM internals are skipped.</p>
+
+                <h3 id="dam-seal">dam seal</h3>
+                <p>Create a snapshot from staging, or list seal history.</p>
+                <pre><code>dam seal [MESSAGE] [--list &lt;N&gt; | --list-global &lt;N&gt;]
+dam seal "Added authentication"
+dam seal --list 5
+dam seal --list-global 10</code></pre>
+                <ul>
+                    <li><code>--list N</code>, <code>-l</code>: list seals owned by the active stream along its first-parent history.</li>
+                    <li><code>--list-global N</code>: list newest readable seals across streams, ordered by timestamp and labeled with stream.</li>
+                    <li>The two listing flags are mutually exclusive. A zero limit prints no entries. Successful sealing clears staging.</li>
+                </ul>
+
+                <h3 id="dam-timeline">dam timeline</h3>
+                <p>Show history, optionally as a stream-lane relationship graph.</p>
+                <pre><code>dam timeline [--graph] [--mode lanes|compact|full] [--limit N] [--since TIME] [--stream STREAM] [--all]
+dam timeline --graph --mode lanes --limit 30
+dam timeline --graph --mode full --all --limit 50</code></pre>
+                <p>Normal output defaults to at most 20 active-stream entries. <code>--since</code> accepts RFC3339 or <code>YYYY-MM-DD</code>. Graph modes are <code>lanes</code> (default), <code>compact</code>, and <code>full</code>; use <code>--stream</code> to select lanes or <code>--all</code> to include every stream.</p>
+
+                <h3 id="dam-stream">dam stream</h3>
+                <p>Create, inspect, annotate, or delete development streams. Without a subcommand, list streams.</p>
+                <pre><code>dam stream
+ dam stream create &lt;NAME&gt; [--from &lt;STREAM&gt;] [--description &lt;TEXT&gt;] [--owner &lt;TEXT&gt;] [--priority &lt;TEXT&gt;] [--target &lt;STREAM&gt;]
+dam stream inspect [NAME]
+dam stream delete &lt;NAME&gt;
+dam stream goal &lt;NAME&gt; [TEXT] [--clear]
+dam stream notes &lt;NAME&gt; [TEXT] [--clear]
+dam stream description &lt;NAME&gt; [TEXT] [--clear]
+dam stream target &lt;NAME&gt; [TEXT] [--clear]</code></pre>
+                <p><code>create</code> defaults its base to the active stream and does not activate the new stream. Optional metadata can be prompted; <code>inspect</code> defaults to the active stream. Metadata commands set their field from <code>TEXT</code>; <code>--clear</code> clears it and takes precedence over text. Deleting a stream requires confirmation and may separately ask about seals it owns.</p>
+
+                <h3 id="dam-flowinto">dam flowinto</h3>
+                <p>Switch the active workspace to a stream; when the target has a seal, DAM attempts to restore its latest snapshot first.</p>
+                <pre><code>dam flowinto &lt;NAME&gt;
+dam flowinto feature-login</code></pre>
+                <p>Staged work may trigger an offer to create a safety seal. Existing local changes remain protected by overwrite checks; declining a restore keeps the previous active stream.</p>
+
+                <h3 id="dam-apply">dam apply</h3>
+                <p>Restore a seal, release, or stable assignment. Choose exactly one selector.</p>
+                <pre><code>dam apply [SEAL_ID] [--latest | --latest-global | --release NAME | --latest-release | --stable VERSION | --latest-stable] [--stream STREAM] [--preview]
+dam apply seal_001 --preview
+dam apply --latest
+dam apply --release v1.0.0
+dam apply --latest-stable --stream main</code></pre>
+                <p><code>--stream</code> applies only with <code>--stable</code> or <code>--latest-stable</code>. <code>--preview</code>, <code>-p</code>, shows intended changes without writing. DAM validates paths and objects, creates emergency backups before relevant overwrites, and retains overwrite safeguards even with <code>--yes</code>. Applying a seal does not delete unrelated files absent from that seal.</p>
+
+                <h3 id="dam-merge">dam merge</h3>
+                <p>Merge the current stream into a destination stream. Review begins with changed filenames; file diffs appear only when selected. The feature remains experimental.</p>
+                <pre><code>dam merge into &lt;DESTINATION&gt; [--diff] [--policy ask|keep-target|prefer-current]
+dam merge review
+dam merge into release --diff
+dam merge into release --policy prefer-current</code></pre>
+                <p><code>--diff</code> lists changed files without creating a proposal. Policies select ask, destination version, or current-stream version for conflicts (legacy aliases <code>keep-current</code>/<code>prefer-incoming</code> are accepted). In review, enter a file number to view diffs; use <code>e &lt;number&gt;</code> to edit, <code>r &lt;number&gt; target|current</code> to resolve, <code>a</code> to approve, or <code>q</code> to leave pending. Approval requires all conflicts resolved, creates a backup, seals on the destination, and leaves it active. Existing staging is preserved. Legacy sparse seals do not record deletion tombstones.</p>
+
+                <h3 id="dam-export">dam export</h3>
+                <p>Export a seal bundle/ZIP or a full project archive.</p>
+                <pre><code>dam export seal &lt;SEAL_ID&gt; [--zip]
+dam export project &lt;PROJECT_NAME&gt; [--profile &lt;PROFILE&gt;]
+dam export seal seal_001
+dam export seal seal_001 --zip
+dam export project my-app --profile contributor</code></pre>
+                <p>Seal exports default to <code>.seal</code>; <code>--zip</code> writes ordinary files plus metadata. Project export requires a matching profile in <code>dam.toml</code> (default profile: <code>full</code>). It includes portable settings and selected DAM metadata/state subject to the profile. Credential contents and local preferences are excluded. Export is staged and atomically replaces the destination only after success; the destination archive is excluded from its own payload. New payload compression is Zstandard; older gzip archives remain supported.</p>
+
+                <h3 id="dam-import">dam import</h3>
+                <p>Import a directory, project archive, seal bundle, ZIP, or supported Git repository.</p>
+                <pre><code>dam import &lt;SOURCE&gt; [--merge] [--branch &lt;BRANCH&gt;]
+dam import ./bundle.seal
+dam import ./shared-project.dam
+dam import https://example.org/project.dam
+dam import https://github.com/user/project.git --branch develop
+dam import https://github.com/user/project.git --merge</code></pre>
+                <p><code>--merge</code> merges supported directory/Git imports into the current reservoir. <code>--branch</code> selects a Git ref and is ignored for non-Git inputs. Downloads, paths, links, archive types, and expanded sizes are validated before writes. Imported setup commands are presented for review and are never run automatically. Git imports generate a provider-default <code>dam.toml</code> only when none exists.</p>
+
+                <h3 id="dam-settings">dam settings</h3>
+                <p>Display, read, or update settings; booleans use lowercase <code>true</code>/<code>false</code>.</p>
+                <pre><code>dam settings
+ dam settings &lt;KEY&gt;
+dam settings &lt;KEY&gt; &lt;VALUE&gt;
+dam settings --interactive
+dam settings server_mode true
+dam settings time_display utc</code></pre>
+                <table>
+                    <thead><tr><th>Setting</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>name</code></td><td>Reservoir/project name.</td></tr>
+                        <tr><td><code>purities_overrides_impurities</code>, <code>impurities_overrides_purities</code></td><td>Select the winning collection rule type when both match; enabling one disables the other.</td></tr>
+                        <tr><td><code>suppress_nested_warning</code></td><td>Suppress nested-reservoir warning.</td></tr>
+                        <tr><td><code>enforce_password_on_project_import</code></td><td>Require password protection under the project archive policy.</td></tr>
+                        <tr><td><code>github_repo</code>, <code>github_cred_alias</code></td><td>GitHub target (<code>OWNER/REPOSITORY</code>) and credential alias (not the secret).</td></tr>
+                        <tr><td><code>disable_overwrite_check</code>, <code>overwrite_check_exclude</code></td><td>Overwrite-check controls; weakening checks is risky. Exclusions are comma-separated paths.</td></tr>
+                        <tr><td><code>emergency_backup_limit</code> (<code>backup_limit</code>)</td><td>Retained pre-overwrite backups; default 10, zero disables backup creation.</td></tr>
+                        <tr><td><code>server_mode</code> (<code>server</code>)</td><td>Enable conservative, prompt-free server behavior.</td></tr>
+                        <tr><td><code>time_display</code> (<code>timezone</code>, <code>time_zone</code>)</td><td>Timestamp display: <code>local</code> or <code>utc</code>.</td></tr>
+                    </tbody>
+                </table>
+
+                <h3 id="dam-creds">dam creds</h3>
+                <p>Manage credential aliases through the OS keychain or encrypted local vault.</p>
+                <pre><code>dam creds create [--alias &lt;ALIAS&gt;] [--vault] [--type &lt;TYPE&gt;] [--secret-file &lt;FILE&gt;]
+dam creds list [--vault]
+dam creds delete &lt;ALIAS&gt; [--vault]
+dam creds create --vault --alias github-ci --type fine-grained --secret-file /run/secrets/github-token</code></pre>
+                <p>Credential types include <code>fine-grained</code>, <code>classic</code>, <code>ssh-key</code>, and <code>generic</code>. Headless creation requires an explicit alias, type, and protected secret file; vault storage is the headless default. Secret files are checked for symlinks, ownership, permissions, regular-file type, size, and empty contents. For SSH keys, the protected file path is recorded. Supply vault passwords through <code>DAM_VAULT_PASSWORD_FILE</code>, never a command-line argument. <code>list</code> lists aliases; <code>--vault</code> does not change its source.</p>
+
+                <h3 id="dam-sync">dam sync</h3>
+                <p>Compare or transfer stream history, seals, and file objects with the configured cloud provider (GitHub is currently supported).</p>
+                <pre><code>dam sync [STREAM] [--action push|pull] [--platform PLATFORM] [--force] [--diff] [--verbose] [--releases] [--clone URL]
+dam sync --diff
+dam sync --action push
+dam sync feature-login --action pull
+dam sync --action push --force
+dam sync --releases
+dam sync --clone https://github.com/user/project.git</code></pre>
+                <ul>
+                    <li>No valid local seals: push exits before creating a platform client or making network requests.</li>
+                    <li>Push refuses non-fast-forward history by default. Pull keeps local history on divergence after downloading remote seal data; <code>--force</code> explicitly selects remote history and applies it.</li>
+                    <li><code>--diff</code> is read-only and shows local-only (<code>+</code>), remote-only (<code>-</code>), and changed/not-cached (<code>~</code>) files.</li>
+                    <li><code>--force</code>, <code>-f</code>, opts into non-fast-forward push or remote-history selection; it does not disable every safety check. Server mode never forces implicitly.</li>
+                    <li><code>--releases</code> runs the separate release-sync flow; <code>--clone URL</code> clones/imports a Git repository instead of normal sync.</li>
+                </ul>
+
+                <h3 id="dam-reservoirs">dam reservoirs</h3>
+                <p>Refresh and list the per-user reservoir registry. Discovery scans the current directory through depth two; stale entries are pruned, while valid entries outside the scanned subtree remain registered.</p>
+                <pre><code>dam reservoirs</code></pre>
+
+                <h3 id="dam-sync-reservoirs">dam sync-reservoirs</h3>
+                <p>Refresh the registry, then sync selected reservoirs with per-reservoir logs and a final report. The default stream is <code>main</code>. In headless mode, selection is never guessed; use <code>--all</code>.</p>
+                <pre><code>dam sync-reservoirs [--stream STREAM] [--action push|pull] [--platform PLATFORM] [--force] [--diff] [--verbose] [--all] [--stop-on-error]
+dam sync-reservoirs --all --action push --stop-on-error
+dam sync-reservoirs --all --diff</code></pre>
+                <p>By default it continues after failures and exits nonzero if any sync failed. <code>--stop-on-error</code> halts after the first failure. <code>--force</code> has the same explicit override behavior as <code>dam sync</code>.</p>
 
                 <h3 id="dam-update">dam update</h3>
-<p>Checks for available CLI updates and manages your DAM version manually. Maintains intelligent version synchronization with proactive cache updates and urgency-based prompts.</p>
-<pre><code>dam update</code></pre>
-<pre><code>dam update --check-only</code></pre>
-<p>Running <code>dam update</code> connects to the update server and proactively synchronizes DAM's internal cache, ensuring the background checker is always aware of your manual update attempts. The urgency level of any available release (Soft, Medium, or Urgent) determines whether an interactive prompt appears — Soft updates are silent, while Urgent updates demand immediate attention.</p>
- 
-<h4>Options</h4>
-<table>
-    <thead>
-        <tr>
-            <th>Flag</th>
-            <th>Description</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>--check-only</code></td>
-            <td>Check for updates without prompting or applying. Displays available version information and exits.</td>
-        </tr>
-        <tr>
-            <td><code>--force</code></td>
-            <td>Force an update check even if a check was performed recently. Useful for testing update detection.</td>
-        </tr>
-        <tr>
-            <td><code>--verbose</code></td>
-            <td>Display detailed update information including cache state, urgency reasoning, and server response details.</td>
-        </tr>
-        <tr>
-            <td><code>--no-interactive</code></td>
-            <td>Skip all prompts. Applies the update automatically if urgency is Urgent; otherwise exits silently.</td>
-        </tr>
-    </tbody>
-</table>
- 
-<h4>Examples</h4>
-<pre><code>dam update                        # Standard interactive check
-dam update --check-only           # Check without prompting
-dam update --force                # Force check even if recently checked
-dam update --force --verbose      # Force check with detailed information</code></pre>
- 
-<h4>Background Behavior</h4>
-<p>DAM automatically checks for updates in the background every 24 hours. Manual <code>dam update</code> attempts reset this cycle, ensuring timely notifications while respecting your preferences. The background checker tracks:</p>
-<ul>
-    <li><strong>Last Check Time:</strong> Prevents excessive server requests by maintaining a 24-hour check interval.</li>
-    <li><strong>Urgency State:</strong> Remembers the urgency of available updates to determine future prompt behavior.</li>
-    <li><strong>Manual Override Awareness:</strong> Acknowledges when you run <code>dam update</code> manually, adjusting prompt scheduling accordingly.</li>
-</ul>
- 
-<div class="callout">
-    <strong>Update Urgency Levels</strong>
-    <p><strong>Soft:</strong> Non-critical updates, bug fixes, or minor improvements. No interactive prompt. <strong>Medium:</strong> Important features or security patches. Interactive prompt shown. <strong>Urgent:</strong> Critical security fixes or breaking changes. Immediate interactive prompt with emphasis.</p>
-</div>
+                <p>Check for a newer CLI release and show the appropriate update path.</p>
+                <pre><code>dam update
+dam update --notes</code></pre>
+                <p><code>--notes</code> displays installed/available versions, the release summary and full-notes link, and the planned update method without installing. Package-manager-owned installations are directed through their manager; standalone replacement is staged and checksum-verified with explicit consent.</p>
+
+                <h3 id="dam-pr">dam pr</h3>
+                <p>List GitHub pull requests or check one out into an isolated <code>pr-&lt;NUMBER&gt;</code> stream.</p>
+                <pre><code>dam pr
+dam pr list
+dam pr checkout &lt;NUMBER&gt;</code></pre>
+                <p>Checkout preserves existing streams and uses the workspace overwrite safeguards; staged work may prompt for a safety seal first.</p>
+
+                <h3 id="dam-releases">dam releases</h3>
+                <p>Manage project-wide release markers pointing to stream seals.</p>
+                <pre><code>dam releases create &lt;NAME&gt; [--stream STREAM] [--description TEXT] [--tags CSV] [--latest]
+dam releases list
+dam releases inspect [NAME] [--latest]
+dam releases delete &lt;NAME&gt;</code></pre>
+                <p><code>create</code> uses the selected stream's latest seal (active stream by default); tags are comma-separated. <code>latest</code> is reserved. <code>inspect --latest</code> requires a valid latest pointer. Delete removes metadata after confirmation, not the referenced seal.</p>
+
+                <h3 id="dam-stable">dam stable</h3>
+                <p>Assign stream-scoped stable versions independently of project releases.</p>
+                <pre><code>dam stable assign &lt;VERSION&gt; [--stream STREAM] [--description TEXT] [--latest]
+dam stable list
+dam stable inspect [VERSION] [--latest]
+dam stable remove &lt;VERSION&gt;</code></pre>
+                <p><code>assign</code> points to the selected stream's latest seal (active stream by default); <code>latest</code> is reserved. <code>inspect --latest</code> may fall back to the newest assignment if its pointer is missing, but <code>apply --latest-stable</code> requires a resolvable pointer. Remove deletes assignment metadata, not the seal.</p>
+
+                <h3 id="dam-recover">dam recover</h3>
+                <p>List, preview, or restore private emergency backups made before DAM overwrites workspace files.</p>
+                <pre><code>dam recover --list
+dam recover &lt;BACKUP_ID&gt; --preview
+dam recover &lt;BACKUP_ID&gt;</code></pre>
+                <p>Recovery validates safe paths and SHA-256-verified compressed contents, asks before replacing current files, and creates a backup of current contents first so the recovery can be undone. Backups are retained under the reservoir and removed when it is destroyed.</p>
             </section>
 
             <section id="workflows">
@@ -1179,7 +847,7 @@ dam seal "Initial commit"</code></pre>
 dam seal "Fixed the login bug"</code></pre>
 
                 <h3>Trying something experimental without risk</h3>
-                <pre><code>dam stream experiment
+                <pre><code>dam stream create experiment
 dam flowinto experiment
 dam collect .
 dam seal "Trying a new layout"
@@ -1259,22 +927,46 @@ dam apply seal_001</code></pre>
                 <p>Running <code>dam source --upgrade</code> automatically migrates legacy credentials into the new
                     system and permanently removes the old plaintext files.</p>
 
-                <h3>How does 3-way merging work?</h3>
-                <p><code>dam merge</code> finds the closest common ancestor between your current stream and the source
-                    stream, then intelligently combines changes. If both sides modified the same file differently,
-                    you'll
-                    be guided through resolving the conflict.</p>
+                <h3>How does stream merging work?</h3>
+                <p><code>dam merge into DESTINATION</code> merges the active stream into the named destination. Review changed paths and resolve conflicts in the saved proposal before approval. Legacy sparse seals do not record deletion tombstones, so deletions may need to be handled manually.</p>
 
                 <h3>What's the difference between dam sync and dam export?</h3>
                 <p><code>dam sync</code> pushes your entire seal timeline and stream metadata to GitHub for backup and
                     sharing. <code>dam export</code> packages a single seal or your entire project into a portable
                     archive for one-time distribution.</p>
             </section>
-            </section>
 
             <section id="whats-new">
                 <h2>What's New</h2>
+                <p>Release entries below are historical. The <a href="#command-reference">current command reference</a> describes DAM 0.7.0 syntax and behavior.</p>
+                <h3 id="whats-new-070">DAM 0.7.0 — December 25, 2026</h3>
+                <div class="callout">
+                    <strong>Safer continuity, portable archives, and automation</strong>
+                    <p>DAM 0.7.0 expands project portability and adds guarded workflows for sync, import, restore, merge, credentials, and unattended operation.</p>
+                </div>
+                <h4>Portable project archives</h4>
+                <p>Archives now carry <code>dam.toml</code>, sanitized portable reservoir configuration, active-stream metadata, selected streams and seals with their referenced objects, releases, and stable assignments. Import merges portable settings without replacing local credentials, active stream, staging, or safety preferences. Git imports generate a provider-default manifest only when one is absent. Project payloads use lossless Zstandard compression, while older gzip archives remain readable; archive paths, links, entry counts, and expanded size are validated before merge.</p>
+                <h4>Rules and export profiles</h4>
+                <p>Collection rules and profile include/exclude patterns now share Git-ignore-style glob syntax, including ordered negation, anchoring, recursive matching, directory-only rules, comments, escaped leading markers, and character classes. Profile arrays are relative to the project root; nested rule files are relative to their own directories. Sensitive-file export exclusions cannot be overridden.</p>
+                <h4>Sync safety and batch automation</h4>
+                <p><code>dam sync --diff</code> gives a read-only file comparison; pushes reject non-fast-forward updates by default, while divergent pulls keep the local history unless <code>--force</code> is explicit. Added <code>dam reservoirs</code> and <code>dam sync-reservoirs</code> for bounded discovery and batch sync. Server mode is prompt-free and conservative, emits structured sync failures, exits nonzero on errors, and never enables force.</p>
+                <h4>Safer merge, apply, and recovery</h4>
+                <p><code>dam merge into</code> now reviews changed paths and per-file diffs before approval, supports editable proposal files and conflict choices, and backs up files before applying. Apply, merge, and project archive merges create private emergency backups before overwriting local files. Use <code>dam recover --list</code>, <code>dam recover ID --preview</code>, or <code>dam recover ID</code> to inspect and restore them. Inspection also gained detailed workspace, tracked, ignored, rules, and archive views.</p>
+                <h4>Credentials, cryptography, and CLI automation</h4>
+                <p>Headless credential provisioning uses <code>dam creds create --type ... --secret-file ...</code>; protected secret files and vault storage are validated, and new encrypted payloads use versioned PBKDF2-HMAC-SHA256 with 600,000 iterations. Added global <code>--no-input</code> and safe-only <code>--yes</code>, update notes via <code>dam update --notes</code>, isolated <code>dam-local</code> release installation, improved seal history accounting, and richer GitHub diagnostics and upload resilience.</p>
 <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 3rem 0;">
+                <h3 id="whats-new-063">v0.6.3</h3>
+                <div class="callout">
+                    <strong>Project sharing, imports, and release workflows</strong>
+                    <p>v0.6.3 expanded DAM's project handoff and remote workflows with archive and Git imports, release/stable management, latest-seal application, and release-aware synchronization.</p>
+                </div>
+                <h4>Remote archive and Git imports</h4>
+                <p><code>dam import</code> accepts remote <code>.dam</code> archives and Git repository URLs, with Git repositories converted into DAM reservoirs. Branch selection is supported for Git imports.</p>
+                <h4>Release and stable workflows</h4>
+                <p>Named releases and stream-scoped stable versions provide explicit handoff points. <code>dam apply --latest</code> and <code>dam apply --latest-global</code> restore the newest seal from the active stream or across streams.</p>
+                <h4>Release sync and project profiles</h4>
+                <p><code>dam sync --releases</code> synchronizes release metadata. Project export profiles in <code>dam.toml</code> support audience-specific archives and project handoffs.</p>
+
                 <h3 id="whats-new-061">v0.6.1</h3>
                 <div class="callout">
                     <strong>Update System Bug Patch</strong>
@@ -1297,7 +989,7 @@ dam apply seal_001</code></pre>
                 <p><code>dam apply --latest</code> restores the latest seal from the current stream, and <code>dam apply --latest-global</code> restores the latest seal across all streams.</p>
 
 
-<h3 id="whats-new-054">New: File Integrity Protection</h3>
+                <h3 id="whats-new-file-integrity">New: File Integrity Protection</h3>
 
 <div class="callout">
     <strong>Headline feature: Prevent Accidental Loss of Unsealed Work</strong>
@@ -1715,7 +1407,7 @@ dam pr checkout 42                  # Prevents checkout if working directory has
 dam seal "Work in progress"         # Seal your changes before applying remote updates</code></pre>
 
                 <h4>GitHub Integration Now Uses Credentials Manager</h4>
-                <p>The legacy <code>github_token_path</code> reservoir setting has been fully deprecated in favor of DAM's secure credentials manager. When you run <code>dam sync</code> or any GitHub-integrated command, DAM reads from the structured <code>.dam/credentials.json</code> file (with fallback support for <code>.dam/credentials</code>).</p>
+                <p>The legacy <code>github_token_path</code> reservoir setting has been fully deprecated in favor of DAM's secure credentials manager. When you run <code>dam sync</code> or any GitHub-integrated command, DAM reads from the structured <code>.dam/credentials.json</code> (with fallback support for <code>.dam/credentials</code>).</p>
                 <ul>
                     <li><strong>Interactive Credential Setup:</strong> If no credentials are found, an interactive wizard guides you through storing a Fine-Grained Personal Access Token, Classic Token, or SSH key path securely.</li>
                     <li><strong>No More Legacy JSON Config:</strong> The old <code>github_token_path</code> setting in your reservoir configuration is ignored. All GitHub authentication now flows through the credentials manager.</li>
