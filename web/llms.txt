@@ -1,6 +1,6 @@
-DAM — Project Continuity Platform v0.7.0
+DAM — Project Continuity Platform v0.7.1
 
-Current release: DAM 0.7.0 (2026-12-25)
+Current release: DAM 0.7.1 (2026-12-25)
 Documentation: https://dam-pcp.web.app/docs
 Command reference: https://dam-pcp.web.app/docs#command-reference
 Release notes: https://dam-pcp.web.app/docs#whats-new
@@ -18,7 +18,7 @@ dam [--no-input] [--yes] <COMMAND>
 Environment: DAM_SERVER_MODE=1 enables conservative prompt-free server behavior; DAM_ALLOW_PIPED_INPUT=1 enables supported piped prompts; DAM_DISABLE_PATH_CHECK=1 suppresses the startup PATH warning. Server mode never implies --force.
 Most commands find the nearest parent .dam reservoir. `dam source` initializes or upgrades the current directory.
 
-COMMAND REFERENCE — DAM 0.7.0
+COMMAND REFERENCE — DAM 0.7.1
 
  dam source [--name NAME] [--profile PROFILE] [--upgrade]
   Initialize or upgrade a Reservoir. --name, -n sets the name. --profile generates a dam.toml for flutter, firebase, python, rust, js (javascript/node/nodejs aliases), or custom and exits; it does not initialize .dam and does not overwrite an existing manifest. --upgrade upgrades the current Reservoir.
@@ -116,7 +116,7 @@ Example dam.toml profile:
   include = ["src/", "docs/**/*.md", "README.md"]
   exclude = ["src/generated/", "**/*.secret", "!src/generated/checked-in-schema.rs"]
 
-WHAT'S NEW IN 0.7.0
+WHAT'S NEW IN 0.7.1
 
 - Portable project archives include dam.toml, sanitized portable reservoir configuration, selected streams/seals/objects, releases, and stable records. Import preserves local credentials, active stream, staging, and safety preferences; Zstandard archives are lossless and older gzip archives remain readable.
 - Git-ignore-style rules, ordered negation, improved profile arrays, and explicit path matching behavior.

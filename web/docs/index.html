@@ -290,7 +290,7 @@
                 </svg>
                 DAM Docs
                 <span
-                    style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.15rem 0.6rem; font-family: var(--font-mono); letter-spacing: 0;">v0.7.0</span>
+                    style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.15rem 0.6rem; font-family: var(--font-mono); letter-spacing: 0;">v0.7.1</span>
             </a>
             <a href="../index_main.html" class="btn-back">← Back to Site</a>
         </div>
@@ -605,7 +605,7 @@ dam sync-reservoirs --all --stream main --action pull</code></pre>
 
             <section id="command-reference">
                 <h2>Command Reference</h2>
-                <p>Commands and options below describe DAM 0.7.0. Use <code>dam --help</code> or <code>dam &lt;COMMAND&gt; --help</code> for help from the installed binary.</p>
+                <p>Commands and options below describe DAM 0.7.1. Use <code>dam --help</code> or <code>dam &lt;COMMAND&gt; --help</code> for help from the installed binary.</p>
 
                 <h3 id="global-options">Global options</h3>
                 <table>
@@ -938,11 +938,11 @@ dam apply seal_001</code></pre>
 
             <section id="whats-new">
                 <h2>What's New</h2>
-                <p>Release entries below are historical. The <a href="#command-reference">current command reference</a> describes DAM 0.7.0 syntax and behavior.</p>
-                <h3 id="whats-new-070">DAM 0.7.0 — December 25, 2026</h3>
+                <p>Release entries below are historical. The <a href="#command-reference">current command reference</a> describes DAM 0.7.1 syntax and behavior.</p>
+                <h3 id="whats-new-071">DAM 0.7.1 — December 25, 2026</h3>
                 <div class="callout">
                     <strong>Safer continuity, portable archives, and automation</strong>
-                    <p>DAM 0.7.0 expands project portability and adds guarded workflows for sync, import, restore, merge, credentials, and unattended operation.</p>
+                    <p>DAM 0.7.1 expands project portability and adds guarded workflows for sync, import, restore, merge, credentials, and unattended operation.</p>
                 </div>
                 <h4>Portable project archives</h4>
                 <p>Archives now carry <code>dam.toml</code>, sanitized portable reservoir configuration, active-stream metadata, selected streams and seals with their referenced objects, releases, and stable assignments. Import merges portable settings without replacing local credentials, active stream, staging, or safety preferences. Git imports generate a provider-default manifest only when one is absent. Project payloads use lossless Zstandard compression, while older gzip archives remain readable; archive paths, links, entry counts, and expanded size are validated before merge.</p>
