@@ -1,6 +1,6 @@
-DAM — Project Continuity Platform v0.7.1
+DAM — Project Continuity Platform v0.7.2
 
-Current release: DAM 0.7.1 (2026-12-25)
+Current release: DAM 0.7.2 (2026-12-25)
 Documentation: https://dam-pcp.web.app/docs
 Command reference: https://dam-pcp.web.app/docs#command-reference
 Release notes: https://dam-pcp.web.app/docs#whats-new
@@ -18,7 +18,7 @@ dam [--no-input] [--yes] <COMMAND>
 Environment: DAM_SERVER_MODE=1 enables conservative prompt-free server behavior; DAM_ALLOW_PIPED_INPUT=1 enables supported piped prompts; DAM_DISABLE_PATH_CHECK=1 suppresses the startup PATH warning. Server mode never implies --force.
 Most commands find the nearest parent .dam reservoir. `dam source` initializes or upgrades the current directory.
 
-COMMAND REFERENCE — DAM 0.7.1
+COMMAND REFERENCE — DAM 0.7.2
 
  dam source [--name NAME] [--profile PROFILE] [--upgrade]
   Initialize or upgrade a Reservoir. --name, -n sets the name. --profile generates a dam.toml for flutter, firebase, python, rust, js (javascript/node/nodejs aliases), or custom and exits; it does not initialize .dam and does not overwrite an existing manifest. --upgrade upgrades the current Reservoir.
@@ -57,9 +57,9 @@ COMMAND REFERENCE — DAM 0.7.1
  dam apply [SEAL_ID | --latest | --latest-global | --release NAME | --latest-release | --stable VERSION | --latest-stable] [--stream STREAM] [--preview]
   Apply one selector. --stream is for stable selectors. --preview/-p is read-only. DAM validates paths/objects and keeps overwrite checks; applying a seal does not delete unrelated files missing from it.
 
- dam merge into DESTINATION [--diff] [--policy ask|keep-target|prefer-current]
- dam merge review
-  Merge the current stream into DESTINATION. --diff lists paths without creating a proposal. Review changed files, view diffs by selecting a path, edit with e NUMBER, resolve with r NUMBER target|current, approve with a, or leave pending with q. Conflicts must be resolved. Experimental; sparse legacy seals lack deletion tombstones.
+ dam merge into DESTINATION [--diff | --gui] [--policy ask|keep-target|prefer-current]
+ dam merge review [--gui]
+  Merge the current stream into DESTINATION. --diff lists paths without creating a proposal. --gui opens the generated review folder only in interactive user terminals; terminal review remains authoritative. Edit copies under .dam/merge_workspace/current/proposal/ externally, then use refresh to import edits and regenerate diffs; g opens the folder during review. Use e NUMBER to edit, r NUMBER target|current to resolve, a to approve, or q to leave pending. A pending proposal prevents another merge, including --diff; resume with merge review or discard using confirmed dam drain merge_workspace. Conflicts must be resolved. Experimental; sparse legacy seals lack deletion tombstones.
 
  dam export seal SEAL_ID [--zip]
  dam export project PROJECT_NAME [--profile PROFILE]
@@ -116,6 +116,12 @@ Example dam.toml profile:
   include = ["src/", "docs/**/*.md", "README.md"]
   exclude = ["src/generated/", "**/*.secret", "!src/generated/checked-in-schema.rs"]
 
+WHAT'S NEW IN 0.7.2
+
+- Added --gui to dam merge into and dam merge review to open the generated review workspace in the default folder app for interactive terminals; terminal review remains authoritative.
+- Added g open-folder and refresh review commands. External edits in proposal/ are imported into the pending plan and diffs are regenerated; live project files remain unchanged until approval.
+- Prevented new merges, including --diff, while a proposal is pending. Review the saved plan or discard it with confirmed dam drain merge_workspace.
+
 WHAT'S NEW IN 0.7.1
 
 - Portable project archives include dam.toml, sanitized portable reservoir configuration, selected streams/seals/objects, releases, and stable records. Import preserves local credentials, active stream, staging, and safety preferences; Zstandard archives are lossless and older gzip archives remain readable.
@@ -124,5 +130,14 @@ WHAT'S NEW IN 0.7.1
 - Review-first `dam merge into`, richer inspect/archive views, and private emergency backups with `dam recover`.
 - Protected headless credentials, stronger versioned PBKDF2-HMAC-SHA256 payload encryption (600,000 iterations), global `--no-input` and safe-only `--yes`, and `dam update --notes`.
 - Isolated `dam-local` release installer and improved GitHub diagnostics/upload resilience.
+
+WHAT'S NEW IN 0.7.0
+
+- Added local CI, GitHub Actions coverage, CLI workflow integration tests, and contributor instructions.
+- Added package-manager-aware updates, explicit direct updating, and deferral when a package manager owns the executable. Noninteractive updates print the exact package-manager command; they do not suggest privileged updates. After an update failure, interactive users can choose the checksum-verified standalone user-local binary.
+- Added per-reservoir local or UTC timestamp display while retaining UTC storage.
+- Declining a stream restore now preserves the previously active stream.
+- Added isolated local binary builds and release/stable snapshot application routes.
+- Routed line prompts through shared TTY-aware handling so headless commands do not block or treat EOF as approval.
 
 For the full release history and examples, see the linked docs page above.
