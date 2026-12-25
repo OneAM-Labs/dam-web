@@ -290,7 +290,7 @@
                 </svg>
                 DAM Docs
                 <span
-                    style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.15rem 0.6rem; font-family: var(--font-mono); letter-spacing: 0;">v0.7.1</span>
+                    style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.15rem 0.6rem; font-family: var(--font-mono); letter-spacing: 0;">v0.7.2</span>
             </a>
             <a href="../index_main.html" class="btn-back">← Back to Site</a>
         </div>
@@ -605,7 +605,7 @@ dam sync-reservoirs --all --stream main --action pull</code></pre>
 
             <section id="command-reference">
                 <h2>Command Reference</h2>
-                <p>Commands and options below describe DAM 0.7.1. Use <code>dam --help</code> or <code>dam &lt;COMMAND&gt; --help</code> for help from the installed binary.</p>
+                <p>Commands and options below describe DAM 0.7.2. Use <code>dam --help</code> or <code>dam &lt;COMMAND&gt; --help</code> for help from the installed binary.</p>
 
                 <h3 id="global-options">Global options</h3>
                 <table>
@@ -713,11 +713,13 @@ dam apply --latest-stable --stream main</code></pre>
 
                 <h3 id="dam-merge">dam merge</h3>
                 <p>Merge the current stream into a destination stream. Review begins with changed filenames; file diffs appear only when selected. The feature remains experimental.</p>
-                <pre><code>dam merge into &lt;DESTINATION&gt; [--diff] [--policy ask|keep-target|prefer-current]
-dam merge review
+                <pre><code>dam merge into &lt;DESTINATION&gt; [--diff | --gui] [--policy ask|keep-target|prefer-current]
+dam merge review [--gui]
 dam merge into release --diff
-dam merge into release --policy prefer-current</code></pre>
-                <p><code>--diff</code> lists changed files without creating a proposal. Policies select ask, destination version, or current-stream version for conflicts (legacy aliases <code>keep-current</code>/<code>prefer-incoming</code> are accepted). In review, enter a file number to view diffs; use <code>e &lt;number&gt;</code> to edit, <code>r &lt;number&gt; target|current</code> to resolve, <code>a</code> to approve, or <code>q</code> to leave pending. Approval requires all conflicts resolved, creates a backup, seals on the destination, and leaves it active. Existing staging is preserved. Legacy sparse seals do not record deletion tombstones.</p>
+dam merge into release --policy prefer-current
+dam merge into release --gui
+dam merge review --gui</code></pre>
+                <p><code>--diff</code> lists changed files without creating a proposal. <code>--gui</code> opens the generated review folder in the default folder app for interactive terminals only; the terminal review remains authoritative. Edit copies under <code>.dam/merge_workspace/current/proposal/</code>, then enter <code>refresh</code> to import edits and regenerate diffs. Enter <code>g</code> to open the folder later. Policies select ask, destination version, or current-stream version for conflicts (legacy aliases <code>keep-current</code>/<code>prefer-incoming</code> are accepted). In review, enter a file number to view diffs; use <code>e &lt;number&gt;</code> to edit, <code>r &lt;number&gt; target|current</code> to resolve, <code>a</code> to approve, or <code>q</code> to leave pending. Approval requires all conflicts resolved, creates a backup, seals on the destination, and leaves it active. Existing staging is preserved. A pending proposal prevents another merge, including <code>--diff</code>; review it or discard it with confirmed <code>dam drain merge_workspace</code>. Legacy sparse seals do not record deletion tombstones.</p>
 
                 <h3 id="dam-export">dam export</h3>
                 <p>Export a seal bundle/ZIP or a full project archive.</p>
@@ -938,7 +940,14 @@ dam apply seal_001</code></pre>
 
             <section id="whats-new">
                 <h2>What's New</h2>
-                <p>Release entries below are historical. The <a href="#command-reference">current command reference</a> describes DAM 0.7.1 syntax and behavior.</p>
+                <p>Release entries below are historical. The <a href="#command-reference">current command reference</a> describes DAM 0.7.2 syntax and behavior.</p>
+                <h3 id="whats-new-072">DAM 0.7.2 — December 25, 2026</h3>
+                <div class="callout">
+                    <strong>Merge review and GUI folder workflow</strong>
+                    <p>Review merge proposals in the terminal or open their generated workspace in your default folder app, edit proposal copies externally, and refresh the diffs without changing live project files.</p>
+                </div>
+                <p><code>dam merge into DESTINATION --gui</code> and <code>dam merge review --gui</code> open <code>.dam/merge_workspace/current/</code> only in interactive user terminals. The terminal review remains authoritative. The <code>g</code> command opens the folder during review; <code>refresh</code> imports edits from <code>proposal/</code> and regenerates diffs. Until approval, those files are review inputs only and do not modify the working project.</p>
+                <p>DAM refuses to start another merge while <code>.dam/pending_merge.json</code> exists, including read-only <code>--diff</code>, so saved decisions and shared artifacts cannot be overwritten. Continue with <code>dam merge review</code> or discard the proposal using the confirmed <code>dam drain merge_workspace</code> command.</p>
                 <h3 id="whats-new-071">DAM 0.7.1 — December 25, 2026</h3>
                 <div class="callout">
                     <strong>Safer continuity, portable archives, and automation</strong>
@@ -954,6 +963,19 @@ dam apply seal_001</code></pre>
                 <p><code>dam merge into</code> now reviews changed paths and per-file diffs before approval, supports editable proposal files and conflict choices, and backs up files before applying. Apply, merge, and project archive merges create private emergency backups before overwriting local files. Use <code>dam recover --list</code>, <code>dam recover ID --preview</code>, or <code>dam recover ID</code> to inspect and restore them. Inspection also gained detailed workspace, tracked, ignored, rules, and archive views.</p>
                 <h4>Credentials, cryptography, and CLI automation</h4>
                 <p>Headless credential provisioning uses <code>dam creds create --type ... --secret-file ...</code>; protected secret files and vault storage are validated, and new encrypted payloads use versioned PBKDF2-HMAC-SHA256 with 600,000 iterations. Added global <code>--no-input</code> and safe-only <code>--yes</code>, update notes via <code>dam update --notes</code>, isolated <code>dam-local</code> release installation, improved seal history accounting, and richer GitHub diagnostics and upload resilience.</p>
+                <h3 id="whats-new-070">DAM 0.7.0 — Earlier 0.7.x development cycle</h3>
+                <div class="callout">
+                    <strong>Workflow reliability and local release foundations</strong>
+                    <p>DAM 0.7.0 established the safer update, stream, prompt, and release workflows expanded in later 0.7.x releases.</p>
+                </div>
+                <ul>
+                    <li>Added local CI, GitHub Actions coverage, CLI workflow integration tests, and contributor instructions; formatting and Clippy remain advisory where pre-existing repository issues prevent clean runs.</li>
+                    <li>Added package-manager-aware updates, an explicit direct updater, and deferral when a package manager owns the executable. Noninteractive users receive the exact package-manager command; they are not directed to privileged updates. After an update failure, interactive users may explicitly choose the checksum-verified standalone user-local binary instead.</li>
+                    <li>Added per-reservoir <code>time_display = "local"|"utc"</code> (default <code>local</code>) while keeping stored timestamps in UTC.</li>
+                    <li>Changed stream switching so declining restoration of the target stream preserves the previously active stream.</li>
+                    <li>Added isolated local binary builds and release/stable snapshot application routes.</li>
+                    <li>Routed command-line prompts through shared TTY-aware handling so headless invocations do not block and EOF is never treated as approval.</li>
+                </ul>
 <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 3rem 0;">
                 <h3 id="whats-new-063">v0.6.3</h3>
                 <div class="callout">
